@@ -1,0 +1,93 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "Lion",
+  "projectDescription": "Lion is a JSON-based Lisp (LON — Lisp Object Notation) that evaluates valid JSON as executable programs, enabling arbitrary computation to be serialized, stored, and generated from any system.",
+  "theme": "luma",
+  "primaryColor": "#E86000",
+  "lightColor": null,
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/expression-model",
+              "concepts/evaluation",
+              "concepts/environment",
+              "concepts/special-forms"
+            ]
+          },
+          {
+            "group": "Standard Library",
+            "pages": [
+              "stdlib/overview",
+              "stdlib/number",
+              "stdlib/string",
+              "stdlib/boolean",
+              "stdlib/array",
+              "stdlib/object",
+              "stdlib/func",
+              "stdlib/value",
+              "stdlib/console"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/host-interop",
+              "guides/custom-environment",
+              "guides/error-handling"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Core API",
+            "pages": [
+              "api/run",
+              "api/evaluate",
+              "api/schemas",
+              "api/types"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Every Lion program is valid JSON — trivially serializable, storable, and network-transmittable",
+    "Homoiconic: data and code share the same representation (arrays, objects, primitives)",
+    "Special forms: quote, eval, begin, define, lambda, cond, match",
+    "Structural pattern matching with nested predicate support",
+    "Host JavaScript interop: call methods, construct classes, bind functions from the environment",
+    "Namespaced standard library (number, string, boolean, array, object, func, value, console)",
+    "Built on Effect.js for safe, composable, typed evaluation with error tracking",
+    "Custom environment injection — mix Lion expressions with any JS values or functions"
+  ],
+  "publicApiSurface": [
+    "run(expression, environment) — top-level entry point to evaluate a Lion expression",
+    "evaluate(expression) — core evaluator that dispatches on expression type",
+    "stdlib — default standard library environment exported from @lionlang/core/modules",
+    "namespaceEntries(namespace, record) — utility to prefix module keys",
+    "LionExpressionSchema — Effect Schema for validating Lion expressions",
+    "LionEnvironmentService — Effect service providing the evaluation environment",
+    "EvaluateResult — TypeScript type for evaluation Effect return values",
+    "ArgumentMismatchError / InvalidFunctionCallError — typed evaluation errors",
+    "Special forms: quote, eval, begin, define, lambda, cond, match",
+    "stdlib modules: number/*, string/*, boolean/*, array/*, object/*, func/*, value/*, console/*"
+  ]
+}

@@ -1,97 +1,63 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Lion: JSON-based Lisp for executable data"
+description: "Lion evaluates valid JSON as programs. Every Lion expression is serializable, storable, and network-transmittable — no separate parser needed."
 ---
 
-## Setting up
+Lion is a JSON-based Lisp where every program is valid JSON. Arrays are function calls, strings resolve environment bindings, objects evaluate their values, and primitives evaluate to themselves. The result is a homoiconic language that unifies data interchange and computation in a single format.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Run your first Lion expression in under five minutes.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Installation" icon="box" href="/installation">
+    Add `@lionlang/core` to your TypeScript or JavaScript project.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Core Concepts" icon="book" href="/concepts/expression-model">
+    Understand the expression model, evaluation rules, and special forms.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Standard Library" icon="layer-group" href="/stdlib/overview">
+    Explore all built-in modules: number, string, array, object, and more.
   </Card>
-</Columns>
+  <Card title="Host Interop" icon="plug" href="/guides/host-interop">
+    Call JavaScript methods, construct classes, and bind functions from Lion.
+  </Card>
+  <Card title="API Reference" icon="code" href="/api/run">
+    Full TypeScript API docs for `run`, `evaluate`, schemas, and types.
+  </Card>
+</CardGroup>
 
-## Create beautiful pages
+## Why Lion?
 
-Everything you need to create world-class documentation.
+<Steps>
+  <Step title="Every program is valid JSON">
+    Lion expressions serialize to JSON out of the box. Store programs in databases, send them over HTTP, or generate them from other systems — no custom serialization required.
+  </Step>
+  <Step title="Embed computation anywhere">
+    Inject Lion into any JavaScript environment by passing a plain object as the environment. Mix native JS functions, class instances, and values with Lion's evaluation model.
+  </Step>
+  <Step title="Safe, typed evaluation">
+    Built on [Effect](https://effect.website), Lion's evaluator tracks errors as typed values. `ArgumentMismatchError` and `InvalidFunctionCallError` are first-class — no uncaught exceptions.
+  </Step>
+  <Step title="Rich standard library">
+    Namespaced modules for `number`, `string`, `boolean`, `array`, `object`, `func`, `value`, and `console` cover the common operations without leaving the JSON representation.
+  </Step>
+</Steps>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+## A quick example
 
-## Need inspiration?
+```typescript
+import { Effect } from "effect";
+import { run } from "@lionlang/core/evaluation/evaluate";
+import { stdlib } from "@lionlang/core/modules";
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+const result = await Effect.runPromise(
+  run(["number/add", 1, 2], stdlib)
+);
+// => 3
+```
+
+The expression `["number/add", 1, 2]` is plain JSON — an array whose first element names a function and the remaining elements are arguments. Pass it to `run` with an environment and get back a typed Effect.
+
+<Note>
+  Lion is published as `@lionlang/core` on npm. See [Installation](/installation) for package manager commands and peer dependency requirements.
+</Note>
